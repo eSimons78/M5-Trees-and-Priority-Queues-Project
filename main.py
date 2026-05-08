@@ -1,0 +1,30 @@
+from binary_expression_tree import BinaryExpressionTree
+
+
+def main():
+    postfix_expressions = [
+        "5 3 +",
+        "8 2 - 3 +",
+        "5 3 8 * +",
+        "6 2 / 3 +",
+        "5 8 + 3 -",
+        "5 3 + 8 *",
+        "8 2 3 * + 6 -",
+        "5 3 8 * + 2 /",
+        "8 2 + 3 6 * -",
+        "5 3 + 8 2 / -"
+    ]
+
+    print("----- Binary Expression Tree -----")
+
+    for expression in postfix_expressions:
+        tree = BinaryExpressionTree(expression)
+
+        print(f"Infix Expression:   {tree.inorder()}")
+        print(f"Postfix Expression: {tree.postorder()}")
+        print(f"Evaluated Result:   {tree.evaluate()}")
+        print()
+
+
+if __name__ == "__main__":
+    main()
